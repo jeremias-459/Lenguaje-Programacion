@@ -2,94 +2,61 @@
 #include <string>
 using namespace std;
 
-const int DIAS = 7;
+const int DIAS = 6;
 const int HORAS = 6;
 
-string Semana(int item) {
-    switch (item) {
-    case 0: return "Lunes";
-    case 1: return "Martes";
-    case 2: return "Miercoles";
-    case 3: return "Jueves";
-    case 4: return "Viernes";
-    case 5: return "Sabado";
-    case 6: return "Domingo";
-    default: return "Numero invalido";
-    
-    }
-}
+string nombresDias[DIAS] = { "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado" };
+string horas[HORAS] = { "08:00-09:00", "09:00-10:00", "10:00-11:00",
+                       "11:00-12:00", "14:00-15:00", "15:00-16:00" };
 
-void MostarMenu() {
+void MostrarMenu() {
     cout << "\n================";
     cout << "\n      MENU      ";
     cout << "\n================\n";
-   
+
     cout << "1. Registrar cursos\n";
-    
     cout << "2. Lista de horario completo\n";
-    
-
     cout << "3. Mostrar clases de un dia\n";
-   
     cout << "4. Contar horas de un curso\n";
-
     cout << "5. Salir....\n";
-
-    cout << "Sleccionar una opcion: \n";
-  
+    cout << "Seleccionar una opcion: ";
 }
+
 void RegistrarCurso(string horario[DIAS][HORAS]) {
-    
     for (int d = 0; d < DIAS; d++) {
-    
+        cout << "\n--- " << nombresDias[d] << " ---\n";
         for (int h = 0; h < HORAS; h++) {
-        
-            cout << "Dia " << d << ", Hora " << h << ": ";
-            
+            cout << horas[h] << " -> ";
             cin >> horario[d][h];
         }
     }
 }
 
-
 void ListarHorario(string horario[DIAS][HORAS]) {
     for (int d = 0; d < DIAS; d++) {
-
-        cout << Semana(d) << ": ";
-
+        cout << "\n" << nombresDias[d] << ":\n";
         for (int h = 0; h < HORAS; h++) {
-            cout << horario[d][h]<<" ";
+            cout << horas[h] << " -> " << horario[d][h] << endl;
         }
-        cout << endl;
     }
-
 }
 
 void MostrarDia(string horario[DIAS][HORAS], int dia) {
     if (dia < 0 || dia >= DIAS) {
-        cout << "Dia invalido";
+        cout << "Dia invalido\n";
         return;
     }
-    cout << Semana(dia)<< " : ";
-
+    cout << "\nHorario de " << nombresDias[dia] << ":\n";
     for (int h = 0; h < HORAS; h++) {
-        cout << horario[dia][h]<<" ";
+        cout << horas[h] << " -> " << horario[dia][h] << endl;
     }
-    cout << endl;   
 }
 
-
-int ContarCurso(string horario[DIAS][HORAS],string curso) {
-    int contador;
-
-    contador = 0;
-    
-    
+int ContarCurso(string horario[DIAS][HORAS], string curso) {
+    int contador = 0;
     for (int d = 0; d < DIAS; d++) {
-
         for (int h = 0; h < HORAS; h++) {
             if (horario[d][h] == curso) {
-
                 contador++;
             }
         }
@@ -99,49 +66,37 @@ int ContarCurso(string horario[DIAS][HORAS],string curso) {
 
 int main() {
     string horario[DIAS][HORAS];
-    int opcion;
-    int dia;
+    int opcion, dia;
     string curso;
-    int horas;
+    int horasCurso;
 
     do {
-        MostarMenu();
+        MostrarMenu();
         cin >> opcion;
 
         switch (opcion) {
-
         case 1:
             RegistrarCurso(horario);
-
             break;
         case 2:
             ListarHorario(horario);
-
             break;
         case 3:
-            cout << "Ingrese el numero de dia (0 :Lunes ...... 6: Domingo): ";
-
+            cout << "Ingrese el numero de dia (0: Domingo ... 6: Sábado): ";
             cin >> dia;
-
             MostrarDia(horario, dia);
-
             break;
         case 4:
             cout << "Ingrese el nombre del curso: ";
-            
             cin >> curso;
-            
-            horas = ContarCurso(horario, curso);
-            
-            cout << "El curso " << curso << " tiene " << horas << " horas en la semana.\n";
-
+            horasCurso = ContarCurso(horario, curso);
+            cout << "El curso " << curso << " tiene " << horasCurso << " horas en la semana.\n";
             break;
         case 5:
             cout << "Saliendo del programa......\n";
-
             break;
         default:
-            cout << "! Opcion Ivalida !\n";
+            cout << "! Opcion Invalida !\n";
         }
 
     } while (opcion != 5);
